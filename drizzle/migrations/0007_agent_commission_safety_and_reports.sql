@@ -1,0 +1,30 @@
+CREATE OR REPLACE FUNCTION public.validate_signup_promo() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF trim(coalesce(NEW.raw_user_meta_data->>'promo_code','')) <> '' AND NOT public.check_promo_code(NEW.raw_user_meta_data->>'promo_code') THEN RAISE EXCEPTION 'Promo code si sahihi au imesitishwa'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER validate_signup_promo BEFORE INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.validate_signup_promo();
+CREATE OR REPLACE FUNCTION public.trg_deposit_commission() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE ra public.referral_attributions; ag public.agents; BEGIN
+IF NEW.type <> 'deposit' THEN RETURN NEW; END IF;
+IF NEW.status IN ('failed','reversed') THEN UPDATE public.agent_commissions SET status='rejected',note='Deposit failed or reversed' WHERE transaction_id=NEW.id AND status <> 'paid'; RETURN NEW; END IF;
+IF NEW.status <> 'successful' OR NEW.amount <= 0 OR (TG_OP='UPDATE' AND OLD.status='successful') THEN RETURN NEW; END IF;
+SELECT * INTO ra FROM public.referral_attributions WHERE user_id=NEW.user_id; IF ra.user_id IS NULL THEN RETURN NEW; END IF;
+SELECT * INTO ag FROM public.agents WHERE user_id=ra.agent_id AND status='active'; IF ag.user_id IS NULL OR ag.user_id=NEW.user_id THEN RETURN NEW; END IF;
+INSERT INTO public.agent_commissions(agent_id,user_id,transaction_id,deposit_amount,commission_pct,amount) VALUES(ag.user_id,NEW.user_id,NEW.id,NEW.amount,ag.commission_pct,round(NEW.amount*ag.commission_pct/100,2)) ON CONFLICT(transaction_id) DO NOTHING; RETURN NEW; END $$;
+CREATE TRIGGER commission_on_insert AFTER INSERT ON public.transactions FOR EACH ROW EXECUTE FUNCTION public.trg_deposit_commission();
+ALTER TABLE public.commission_payouts ADD COLUMN commission_id uuid REFERENCES public.agent_commissions(id);
+CREATE UNIQUE INDEX commission_payout_once ON public.commission_payouts(commission_id) WHERE commission_id IS NOT NULL;
+CREATE OR REPLACE FUNCTION public.admin_set_commission_status(_id uuid,_status text,_note text DEFAULT NULL) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE c public.agent_commissions; tx public.transactions; BEGIN
+IF NOT public.has_role(auth.uid(),'admin') THEN RAISE EXCEPTION 'Forbidden'; END IF;
+SELECT * INTO c FROM public.agent_commissions WHERE id=_id FOR UPDATE; IF c.id IS NULL THEN RAISE EXCEPTION 'Commission haipo'; END IF;
+IF c.status=_status THEN RETURN; END IF;
+IF c.status='paid' OR NOT ((c.status='pending' AND _status IN ('approved','rejected')) OR (c.status='approved' AND _status IN ('paid','rejected'))) THEN RAISE EXCEPTION 'Invalid commission transition'; END IF;
+SELECT * INTO tx FROM public.transactions WHERE id=c.transaction_id FOR UPDATE;
+IF _status IN ('approved','paid') AND (tx.status <> 'successful' OR tx.type <> 'deposit' OR tx.amount <> c.deposit_amount) THEN RAISE EXCEPTION 'Deposit haijathibitishwa'; END IF;
+IF length(trim(coalesce(_note,'')))<3 THEN RAISE EXCEPTION 'Weka ushahidi au sababu'; END IF;
+UPDATE public.agent_commissions SET status=_status,note=_note,reviewed_by=auth.uid(),reviewed_at=now() WHERE id=_id;
+IF _status='paid' THEN INSERT INTO public.commission_payouts(agent_id,amount,paid_by,note,commission_id) VALUES(c.agent_id,c.amount,auth.uid(),_note,c.id); END IF;
+INSERT INTO public.commission_audit_logs(actor_id,action,entity,entity_id,details) VALUES(auth.uid(),'commission_'||_status,'agent_commissions',_id::text,jsonb_build_object('from',c.status,'to',_status,'amount',c.amount,'note',_note)); END $$;
+CREATE OR REPLACE FUNCTION public.agent_report_details(_agent_id uuid DEFAULT NULL,_from timestamptz DEFAULT NULL,_to timestamptz DEFAULT NULL) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$ DECLARE aid uuid; BEGIN
+IF public.has_role(auth.uid(),'admin') THEN aid:=_agent_id; ELSE aid:=auth.uid(); IF aid IS NULL OR NOT EXISTS(SELECT 1 FROM public.agents WHERE user_id=aid AND status='active') OR (_agent_id IS NOT NULL AND _agent_id<>aid) THEN RAISE EXCEPTION 'Forbidden'; END IF; END IF;
+RETURN jsonb_build_object(
+'referrals',coalesce((SELECT jsonb_agg(to_jsonb(x)) FROM (SELECT r.user_id,r.agent_id,r.promo_code,p.phone,r.created_at,coalesce(sum(t.amount) FILTER(WHERE t.status='successful'),0) deposit_total,count(t.id) FILTER(WHERE t.status='successful') deposit_count FROM public.referral_attributions r JOIN public.profiles p ON p.id=r.user_id LEFT JOIN public.transactions t ON t.user_id=r.user_id AND t.type='deposit' WHERE (aid IS NULL OR r.agent_id=aid) AND (_from IS NULL OR r.created_at>=_from) AND (_to IS NULL OR r.created_at<_to) GROUP BY r.user_id,r.agent_id,r.promo_code,p.phone,r.created_at ORDER BY r.created_at DESC) x),'[]'::jsonb),
+'deposits',coalesce((SELECT jsonb_agg(to_jsonb(x)) FROM (SELECT t.id,t.reference,t.user_id,r.agent_id,r.promo_code,p.phone,t.amount,t.status,t.updated_at,c.id commission_id,c.amount commission,c.commission_pct,c.status commission_status,c.note FROM public.transactions t JOIN public.referral_attributions r ON r.user_id=t.user_id JOIN public.profiles p ON p.id=t.user_id LEFT JOIN public.agent_commissions c ON c.transaction_id=t.id WHERE t.type='deposit' AND (aid IS NULL OR r.agent_id=aid) AND (_from IS NULL OR t.updated_at>=_from) AND (_to IS NULL OR t.updated_at<_to) ORDER BY t.updated_at DESC) x),'[]'::jsonb),
+'payouts',coalesce((SELECT jsonb_agg(to_jsonb(x)) FROM (SELECT id,agent_id,amount,note,created_at FROM public.commission_payouts WHERE (aid IS NULL OR agent_id=aid) AND (_from IS NULL OR created_at>=_from) AND (_to IS NULL OR created_at<_to) ORDER BY created_at DESC) x),'[]'::jsonb)); END $$;
+REVOKE ALL ON FUNCTION public.agent_report_details(uuid,timestamptz,timestamptz) FROM PUBLIC,anon; GRANT EXECUTE ON FUNCTION public.agent_report_details(uuid,timestamptz,timestamptz) TO authenticated,service_role;

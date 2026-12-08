@@ -1,0 +1,301 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-kyc-background: oklch(0.14 0.018 258);
+  --color-kyc-panel: oklch(0.2 0.02 258);
+  --color-kyc-foreground: oklch(0.98 0 0);
+  --color-kyc-muted: oklch(0.72 0.015 258);
+  --color-kyc-border: oklch(0.34 0.02 258);
+  --color-kyc-lime: oklch(0.89 0.23 126);
+  --color-aviator: oklch(0.13 0 0);
+  --color-aviator-red: oklch(0.6 0.24 25);
+  --color-aviator-foreground: oklch(0.98 0 0);
+  --color-aviator-panel: oklch(0.19 0.008 250);
+  --color-aviator-grid: oklch(0.98 0 0 / 0.06);
+  --color-aviator-muted: oklch(0.72 0.008 250);
+  --color-aviator-control: oklch(0.25 0.006 250);
+  --color-aviator-green: oklch(0.61 0.2 140);
+  --color-aviator-cyan: oklch(0.72 0.12 225);
+  --color-aviator-violet: oklch(0.7 0.18 305);
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-nav: var(--nav);
+  --color-nav-foreground: var(--nav-foreground);
+  --color-live: var(--live);
+  --color-success: var(--success);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.375rem;
+  --background: oklch(0.205 0.012 230);
+  --foreground: oklch(0.97 0.003 230);
+  --card: oklch(0.255 0.014 250);
+  --card-foreground: oklch(0.97 0.003 230);
+  --popover: oklch(0.255 0.014 250);
+  --popover-foreground: oklch(0.97 0.003 230);
+  --primary: oklch(0.62 0.195 145);
+  --primary-foreground: oklch(0.99 0.005 80);
+  --secondary: oklch(0.33 0.019 255);
+  --secondary-foreground: oklch(0.96 0.003 230);
+  --muted: oklch(0.29 0.015 250);
+  --muted-foreground: oklch(0.74 0.012 250);
+  --accent: oklch(0.34 0.022 250);
+  --accent-foreground: oklch(0.97 0.003 230);
+  --destructive: oklch(0.6 0.23 20);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.36 0.015 250);
+  --input: oklch(0.4 0.014 250);
+  --ring: oklch(0.62 0.195 145);
+  --gold: oklch(0.8 0.15 80);
+  --gold-foreground: oklch(0.18 0.03 30);
+  --nav: oklch(0.55 0.225 24);
+  --nav-foreground: oklch(0.99 0 0);
+  --live: oklch(0.65 0.24 25);
+  --success: oklch(0.68 0.17 150);
+  --chart-1: oklch(0.55 0.21 25);
+  --chart-2: oklch(0.8 0.15 80);
+  --chart-3: oklch(0.68 0.17 150);
+  --chart-4: oklch(0.7 0.12 220);
+  --chart-5: oklch(0.65 0.15 330);
+  --sidebar: oklch(0.23 0.013 250);
+  --sidebar-foreground: oklch(0.97 0.003 230);
+  --sidebar-primary: oklch(0.62 0.195 145);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.29 0.015 250);
+  --sidebar-accent-foreground: oklch(0.97 0.003 230);
+  --sidebar-border: oklch(0.36 0.015 250);
+  --sidebar-ring: oklch(0.62 0.195 145);
+  --gradient-hero: linear-gradient(100deg, oklch(0.1 0.02 20 / 0.95) 0%, oklch(0.25 0.12 25 / 0.6) 55%, transparent 100%);
+  --gradient-promo: linear-gradient(135deg, oklch(0.35 0.14 25), oklch(0.3 0.08 70));
+  --gradient-joker: radial-gradient(ellipse at top, oklch(0.32 0.14 25) 0%, oklch(0.14 0.012 20) 60%);
+}
+
+.dark {
+  --background: oklch(0.205 0.012 230);
+  --foreground: oklch(0.97 0.003 230);
+  color-scheme: dark;
+}
+
+:root:not(.dark) {
+  color-scheme: light;
+  --background: oklch(0.98 0.003 20);
+  --foreground: oklch(0.22 0.012 20);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.012 20);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.012 20);
+  --secondary: oklch(0.94 0.008 20);
+  --secondary-foreground: oklch(0.25 0.02 20);
+  --muted: oklch(0.95 0.005 20);
+  --muted-foreground: oklch(0.47 0.016 20);
+  --accent: oklch(0.93 0.025 25);
+  --accent-foreground: oklch(0.28 0.03 20);
+  --border: oklch(0.85 0.008 20);
+  --input: oklch(0.85 0.008 20);
+  --ring: oklch(0.55 0.21 25);
+  --gold: oklch(0.57 0.12 75);
+  --gold-foreground: oklch(0.99 0 0);
+  --nav: oklch(0.55 0.225 24);
+  --nav-foreground: oklch(0.99 0 0);
+  --sidebar: oklch(0.97 0.004 20);
+  --sidebar-foreground: oklch(0.22 0.012 20);
+  --sidebar-accent: oklch(0.93 0.025 25);
+  --sidebar-accent-foreground: oklch(0.22 0.012 20);
+  --sidebar-border: oklch(0.85 0.008 20);
+  --sidebar-ring: oklch(0.55 0.21 25);
+  --gradient-joker: radial-gradient(ellipse at top, oklch(0.93 0.04 25) 0%, oklch(0.98 0.003 20) 60%);
+}
+
+.kyc-surface {
+  --success: var(--color-kyc-lime);
+  --muted: var(--color-kyc-panel);
+  --muted-foreground: var(--color-kyc-muted);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+}
+
+@utility bg-hero-overlay {
+  background-image: var(--gradient-hero);
+}
+@utility bg-joker {
+  background-image: var(--gradient-joker);
+}
+@utility bg-promo {
+  background-image: var(--gradient-promo);
+}
+@utility odd-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.25rem;
+  font-weight: 700;
+  transition: all 150ms;
+  min-height: 2.75rem;
+}
+@utility live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-live);
+  animation: pulse 1.4s infinite;
+}
+
+@layer components {
+  .aviator-cover-shade { background: linear-gradient(90deg, var(--color-aviator) 0%, color-mix(in oklab, var(--color-aviator) 70%, transparent) 32%, transparent 75%); }
+  .aviator-flight-grid { background-image: linear-gradient(var(--color-aviator-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-aviator-grid) 1px, transparent 1px); background-size: 40px 40px; }
+  .aviator-plane-float { animation: aviator-float 3s ease-in-out infinite; }
+  .aviator-game:fullscreen { overflow-y: auto; background: var(--color-aviator); padding: 16px; }
+  .aviator-stage { background-image: repeating-conic-gradient(from -12deg at 0% 100%, var(--color-aviator-panel) 0deg 10deg, var(--color-aviator) 10deg 22deg); }
+  .confetti { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; opacity: .85; animation: confetti-fall 3.2s linear infinite; }
+  .trophy { animation: trophy-pop 1.6s ease-in-out infinite alternate; }
+}
+@keyframes confetti-fall { to { transform: translateY(170px) rotate(540deg); opacity: 0; } }
+@keyframes trophy-pop { from { transform: scale(.94) rotate(-4deg); } to { transform: scale(1.06) rotate(4deg); } }
+@keyframes aviator-float { 50% { margin-bottom: 5px; } }
+@media (prefers-reduced-motion: reduce) { .aviator-plane-float { animation: none; } }
+
+@utility net-airtel { background-color: oklch(0.55 0.22 27); color: oklch(1 0 0); }
+@utility net-vodacom { background-color: oklch(1 0 0); color: oklch(0.58 0.24 27); }
+@utility net-yas { background-color: oklch(0.88 0.18 95); color: oklch(0.3 0.12 265); }
+@utility net-halotel { background-color: oklch(0.65 0.2 40); color: oklch(1 0 0); }
+
+@layer components {
+  .customer-app { font-size: 14px; }
+  .customer-app main { overflow-wrap: anywhere; }
+  .customer-app .rounded-xl, .customer-app .rounded-2xl { border-radius: var(--radius); }
+  .site-tabs { scrollbar-width: none; }
+  .site-tabs::-webkit-scrollbar { display: none; }
+  .discovery-tile { position: relative; flex: 0 0 106px; height: 94px; overflow: hidden; border-radius: var(--radius); }
+  .discovery-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+  .discovery-tile:hover img { transform: scale(1.05); }
+  .discovery-tile span { position: absolute; inset: auto 0 0; padding: 20px 5px 6px; background: linear-gradient(transparent, var(--background)); color: var(--foreground); font-size: 11px; font-weight: 700; text-align: center; }
+  .sports-tab { border-bottom: 3px solid transparent; border-radius: 0; }
+  .sports-tab[aria-pressed=true] { border-bottom-color: var(--primary); color: var(--primary); }
+  .ticket-selection { border-bottom: 1px solid var(--border); }
+  .ticket-selection:last-child { border-bottom: 0; }
+  .ticket-summary { background: var(--background); padding: 12px; }
+  .ticket-summary > div:last-child { color: var(--primary); }
+}
+@media (min-width: 640px) { .discovery-tile { flex-basis: 145px; height: 115px; } }
+@media (prefers-reduced-motion: reduce) { .confetti, .trophy, .live-dot { animation: none; } .discovery-tile img { transition: none; } }
+
+:root {
+  --account-background: oklch(0.23 0.012 260);
+  --account-foreground: oklch(0.98 0 0);
+  --account-muted: oklch(0.69 0.012 260);
+  --account-panel: oklch(0.33 0.016 260);
+  --payment-background: oklch(0.985 0 0);
+  --payment-foreground: oklch(0.29 0.016 260);
+  --payment-muted: oklch(0.65 0.012 260);
+  --payment-fill: oklch(0.96 0.003 260);
+  --payment-border: oklch(0.73 0.013 260);
+}
+@theme inline {
+  --color-account-background: var(--account-background);
+  --color-account-foreground: var(--account-foreground);
+  --color-account-muted: var(--account-muted);
+  --color-account-panel: var(--account-panel);
+}
+.payment-surface, .account-menu {
+  --background: var(--payment-background); --foreground: var(--payment-foreground);
+  --card: var(--payment-background); --card-foreground: var(--payment-foreground);
+  --muted: var(--payment-fill); --muted-foreground: var(--payment-muted);
+  --secondary: var(--payment-fill); --secondary-foreground: var(--payment-foreground);
+  --border: var(--payment-fill); --input: var(--payment-border);
+  --popover: var(--payment-background); --popover-foreground: var(--payment-foreground);
+  background: var(--background); color: var(--foreground); color-scheme: light;
+}
+.sport-bottom-nav { background: var(--account-background); color: var(--account-foreground); }
+.bg-account-background { --foreground: var(--account-foreground); --background: var(--account-background); --accent: var(--account-panel); --accent-foreground: var(--account-foreground); }
+.bg-account-background [data-slot="button"] { color: inherit; }
+.bg-account-background [data-slot="button"].border { background: transparent; }
+.sport-bottom-nav > a, .sport-bottom-nav > button { color: var(--account-muted); min-height: 64px; justify-content: center; }
+.account-menu > a, .account-menu > div { min-height: 66px; }
+.payment-form input { min-height: 52px; border-radius: 2px; font-size: 16px; box-shadow: none; }
+.payment-form > button { min-height: 50px; border-radius: 2px; }
+
+:root {
+  --share-x: oklch(0.15 0 0);
+  --share-telegram: oklch(0.67 0.14 230);
+  --share-whatsapp: oklch(0.67 0.2 145);
+  --share-facebook: oklch(0.5 0.15 260);
+  --share-on-brand: oklch(1 0 0);
+  --share-overlay: oklch(0 0 0 / 0.65);
+  --share-highlight: oklch(0.93 0.05 145);
+}
+.booking-share { top: auto !important; bottom: 0; translate: -50% 0 !important; transform: none !important; animation: none !important; --tw-translate-y: 0; max-height: 92dvh; overflow-y: auto; border-radius: 8px 8px 0 0; }
+.booking-share + button { color: var(--payment-foreground); }
+.booking-ticket { background: var(--payment-background); color: var(--payment-foreground); }
+.booking-ticket-band { background: var(--share-highlight); color: var(--payment-foreground); }
+.booking-image-staging { position: fixed; left: -10000px; top: 0; width: 360px; }
+.share-x { background: var(--share-x); color: var(--share-on-brand); }
+.share-telegram { background: var(--share-telegram); color: var(--share-on-brand); }
+.share-whatsapp { background: var(--share-whatsapp); color: var(--share-on-brand); }
+.share-facebook { background: var(--share-facebook); color: var(--share-on-brand); }
+.winning-ticket {
+  --background: var(--account-background); --foreground: var(--account-foreground);
+  --muted: var(--account-panel); --muted-foreground: var(--account-muted);
+  --border: var(--account-panel);
+  background: var(--background); color: var(--foreground);
+  color-scheme: dark;
+}
+@media (min-width: 640px) { .booking-share { bottom: 24px; border-radius: 8px; } }

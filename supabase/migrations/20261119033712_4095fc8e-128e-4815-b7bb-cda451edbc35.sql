@@ -1,0 +1,1 @@
+DROP FUNCTION public.admin_set_agent_demo(uuid,boolean);

@@ -1,0 +1,6 @@
+- Customer visual redesign stays in shared theme/navigation and presentation modules; reuse existing queries, wagering, receipts and payment handlers so financial behavior remains unchanged.
+- SportAPI is a separate read-only fixture feed with server-only credentials; never turn its scores into betting odds or mutate wagering/settlement records.
+- TrivaPesa requests use the linked connector gateway credentials server-side; retain authenticated country checks and atomic verified settlement.
+- Supplied video fixture drafts are reviewed through existing country/league-scoped admin atomic entry; never publish static sample rows as wagerable records.
+- Validated admin fixture batches publish atomically and skip existing fixtures without overwriting their prices or visibility; require the publication-aware RPC response before claiming success.
+- Sports homepage is public and uses all scoped persisted matches without a row limit, excluding upcoming fixtures whose kickoff has passed; account and admin guards remain on protected actions.

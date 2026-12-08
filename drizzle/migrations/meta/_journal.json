@@ -1,0 +1,181 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792785869123,
+      "tag": "0000_sportwin_core_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792785939218,
+      "tag": "0001_sportwin_betting_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792786035753,
+      "tag": "0002_sportwin_wallet_bonus_aviator",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792786793882,
+      "tag": "0003_support_email_and_owner_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793073328686,
+      "tag": "0004_admin_fixture_batch_atomic",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793073691831,
+      "tag": "0005_admin_manual_market_atomic",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793152336637,
+      "tag": "0006_agent_promo_commission_system",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793247360296,
+      "tag": "0007_agent_commission_safety_and_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793419806241,
+      "tag": "0008_agent_first_successful_deposit_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793420077323,
+      "tag": "0009_restart_admin_deposit_report",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793504747764,
+      "tag": "0010_deposit_gated_private_kyc",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793781630416,
+      "tag": "0011_apifootball_provider_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793781722721,
+      "tag": "0012_apifootball_import_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793781945049,
+      "tag": "0013_preserve_real_provider_odds",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793782431036,
+      "tag": "0014_admin_revenue_reporting_baseline",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1793782779406,
+      "tag": "0015_daily_withdrawal_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1793782808758,
+      "tag": "0016_private_licence_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1793783925422,
+      "tag": "0017_winning_receipt_placement_time",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793788666662,
+      "tag": "0018_agent_withdrawal_manual_complete",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793792056282,
+      "tag": "0019_statistical_football_odds",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1793933071063,
+      "tag": "0020_agent_privacy_masked_phones",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1793972647909,
+      "tag": "0021_apply_imported_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1793973451864,
+      "tag": "0022_rename_brand_joker_casino",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1793974079331,
+      "tag": "0023_multi_country_trivapesa",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1793974091151,
+      "tag": "0024_fix_country_trigger_order",
+      "breakpoints": true
+    }
+  ]
+}
