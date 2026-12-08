@@ -20,7 +20,7 @@ export function Footer() {
   const sw = lang === "sw";
   const settings = useSettings().data;
   const words = footerText(settings?.homepage, settings?.brand_name);
-  const email = settings?.support_email || "Bongowintz@gmail.com";
+  const email = settings?.support_email || "support@winpari.com";
   const phone = settings?.support_phone || "0708989251";
   const whatsapp = phone.replace(/\D/g, "").replace(/^0/, "255");
   const linkClass =
